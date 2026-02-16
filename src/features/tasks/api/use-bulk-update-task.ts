@@ -26,6 +26,8 @@ export const useBulkUpdateTask = () => {
     },
     onSuccess: () => {
       toast.success("Tasks Updated");
+      queryClient.invalidateQueries({ queryKey: ["projects-analytics"] });
+      queryClient.invalidateQueries({ queryKey: ["workspace-analytics"] });
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
     },
     onError: (error) => {
